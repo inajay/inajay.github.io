@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "/",
+    "title": "Home",
+    "template": "landing",
+    "file": "content/pages/home.json",
+    "show_in_nav": true,
+    "order": 1
+  },
+  {
+    "slug": "about",
+    "title": "About",
+    "template": "article",
+    "file": "content/pages/about.md",
+    "show_in_nav": true,
+    "order": 2
+  },
+  {
+    "slug": "gallery",
+    "title": "Gallery",
+    "template": "gallery",
+    "file": "content/pages/gallery.json",
+    "show_in_nav": true,
+    "order": 3
+  },
+  {
+    "slug": "blog",
+    "title": "Blog",
+    "template": "blog-index",
+    "file": "content/pages/blog.md",
+    "show_in_nav": true,
+    "order": 4
+  },
+  {
+    "slug": "contact",
+    "title": "Contact",
+    "template": "contact",
+    "file": "content/pages/contact.md",
+    "show_in_nav": true,
+    "order": 5
+  }
+]

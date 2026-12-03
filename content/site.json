@@ -1,0 +1,32 @@
+{
+  "title": "Interbeing",
+  "description": "A fast, zero-build static site powered by JSON and Markdown.",
+  "logo": "assets/img/logo.svg",
+  "theme": {
+    "mode": "auto",
+    "preset": "indigo",
+    "colors": {},
+    "darkColors": {},
+    "fonts": {
+      "body": "",
+      "heading": "",
+      "google": []
+    }
+  },
+  "nav": [],
+  "contact": {
+    "email": "hello@example.com",
+    "formspree": "https://formspree.io/f/your-form-id"
+  },
+  "footer": {
+    "text": "© {year} Interbeing. Built with zero-build HTML, CSS & JS.",
+    "links": [
+      { "label": "About", "href": "/about" },
+      { "label": "Blog", "href": "/blog" },
+      { "label": "Contact", "href": "/contact" }
+    ]
+  },
+  "social": [
+    { "label": "GitHub", "href": "https://github.com/inajay/inajay.github.io" }
+  ]
+}

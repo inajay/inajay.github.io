@@ -1,0 +1,34 @@
+/* Theme tokens. Override any of these from content/site.json (theme.colors / theme.darkColors). */
+:root {
+  --bg: #ffffff;
+  --bg-alt: #f5f6fa;
+  --text: #1c1e26;
+  --text-muted: #5b6070;
+  --border: #e2e4ec;
+  --accent: #4f46e5;
+  --accent-text: #ffffff;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-heading: var(--font-body);
+  --radius: 10px;
+  --shadow: 0 2px 12px rgba(20, 22, 40, .08);
+  --max-width: 1100px;
+  --prose-width: 720px;
+}
+
+[data-theme="dark"] {
+  --bg: #12131a;
+  --bg-alt: #1b1d27;
+  --text: #eceef5;
+  --text-muted: #a2a7b8;
+  --border: #2b2e3b;
+  --shadow: 0 2px 12px rgba(0, 0, 0, .4);
+}
+
+/* Accent presets: set theme.preset in site.json */
+[data-preset="indigo"] { --accent: #4f46e5; }
+[data-preset="blue"]   { --accent: #2563eb; }
+[data-preset="teal"]   { --accent: #0d9488; }
+[data-preset="green"]  { --accent: #16a34a; }
+[data-preset="orange"] { --accent: #ea580c; }
+[data-preset="rose"]   { --accent: #e11d48; }
+[data-preset="slate"]  { --accent: #475569; }

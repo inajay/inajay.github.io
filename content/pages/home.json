@@ -1,0 +1,64 @@
+{
+  "title": "Home",
+  "description": "A lightweight static CMS for GitHub Pages with reusable blocks, templates, and instant theming.",
+  "template": "landing",
+  "blocks": [
+    {
+      "type": "hero",
+      "title": "Build sites with plain files, zero build tools",
+      "subtitle": "Write pages in Markdown or structured JSON blocks. Customize themes, fonts, navigation, and layouts directly from content/site.json.",
+      "image": "assets/img/sample-1.svg",
+      "actions": [
+        { "label": "Read the Blog", "href": "/blog" },
+        { "label": "Learn More", "href": "/about", "variant": "secondary" }
+      ]
+    },
+    {
+      "type": "cards",
+      "title": "Everything you need, nothing you don't",
+      "subtitle": "Modular blocks and templates designed for fast editing on GitHub Pages.",
+      "columns": 3,
+      "items": [
+        {
+          "icon": "📝",
+          "title": "Markdown & JSON Pages",
+          "description": "Author articles in Markdown with front matter, or compose rich landing pages from reusable JSON blocks."
+        },
+        {
+          "icon": "🎨",
+          "title": "Theme Presets & Dark Mode",
+          "description": "Pick a color preset or custom CSS variables in site.json, with automatic light/dark support and user toggle."
+        },
+        {
+          "icon": "⚡",
+          "title": "Zero Build Step",
+          "description": "No bundler, no Ruby, no node_modules. Push your files to GitHub and Pages serves them immediately."
+        }
+      ]
+    },
+    {
+      "type": "columns",
+      "alt": true,
+      "title": "Flexible layouts out of the box",
+      "columns": 2,
+      "items": [
+        {
+          "title": "Composable blocks",
+          "body": "Combine **hero**, **text**, **cards**, **image**, **gallery**, **cta**, and **columns** blocks in any order.\n\nNeed something custom? Call `registerBlock()` or `registerTemplate()` with a small ES module function."
+        },
+        {
+          "type": "image",
+          "src": "assets/img/sample-2.svg",
+          "alt": "Minimal interface preview graphic",
+          "caption": "Clean, responsive components styled with CSS variables."
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Ready to make it yours?",
+      "text": "Edit content/site.json to change branding, colors, navigation, and contact settings.",
+      "button": { "label": "Get in Touch", "href": "/contact" }
+    }
+  ]
+}

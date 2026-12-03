@@ -1,0 +1,18 @@
+[
+  {
+    "slug": "welcome-to-the-cms",
+    "title": "Welcome to the Zero-Build Static CMS",
+    "date": "2026-12-01",
+    "tags": ["cms", "github-pages"],
+    "summary": "How a single index.html shell and plain JSON/Markdown files replace Jekyll with zero build steps.",
+    "file": "content/posts/welcome-to-the-cms.md"
+  },
+  {
+    "slug": "customizing-themes-and-blocks",
+    "title": "Customizing Themes, Fonts, and Blocks",
+    "date": "2026-12-03",
+    "tags": ["themes", "guide"],
+    "summary": "Change color presets, add Google Fonts, and register your own block or template types in minutes.",
+    "file": "content/posts/customizing-themes-and-blocks.md"
+  }
+]

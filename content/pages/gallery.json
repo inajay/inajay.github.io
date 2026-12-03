@@ -1,0 +1,28 @@
+{
+  "title": "Gallery",
+  "subtitle": "Responsive image grid driven by JSON.",
+  "description": "Sample gallery page demonstrating the gallery template and lazy-loaded images.",
+  "template": "gallery",
+  "items": [
+    {
+      "src": "assets/img/sample-1.svg",
+      "alt": "Indigo and teal abstract waves",
+      "caption": "Gradient Horizon"
+    },
+    {
+      "src": "assets/img/sample-2.svg",
+      "alt": "Minimal UI card wireframe",
+      "caption": "Modular Interface"
+    },
+    {
+      "src": "assets/img/sample-3.svg",
+      "alt": "Warm geometric shapes",
+      "caption": "Solar Geometry"
+    },
+    {
+      "src": "assets/img/sample-4.svg",
+      "alt": "Teal and green column composition",
+      "caption": "Balanced Columns"
+    }
+  ]
+}
