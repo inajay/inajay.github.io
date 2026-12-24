@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy · Goal Tracker</title>
+<meta name="description" content="How the Goal Tracker app handles your data, including location and optional cloud backup.">
+<link rel="canonical" href="https://www.interbeing.co.in/goal-tracker/privacy/">
+<style>
+  :root {
+    --bg: #ffffff; --fg: #1f1f1f; --muted: #5f6368; --line: #e0e2ec;
+    --accent: #0b57d0; --card: #f0f4f9; --amber: #fff3e0; --amber-line: #ffcc80;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #131314; --fg: #e8eaed; --muted: #a8abb0; --line: #3c4043;
+      --accent: #a8c7fa; --card: #1f2023; --amber: #3a2a14; --amber-line: #6b4a1f;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 4px; }
+  h2 { font-size: 1.25rem; margin: 40px 0 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+  h3 { font-size: 1.05rem; margin: 24px 0 4px; }
+  p, ul, table { margin: 8px 0 12px; }
+  ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  a { color: var(--accent); }
+  .meta { color: var(--muted); margin: 0 0 24px; }
+  .summary { background: var(--card); border-radius: 16px; padding: 16px 20px; }
+  .summary ul { margin: 0; }
+  .note { background: var(--amber); border: 1px solid var(--amber-line); border-radius: 12px; padding: 12px 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; }
+  code { font-size: 0.9em; }
+  nav ol { columns: 2; column-gap: 32px; padding-left: 22px; margin: 8px 0 0; }
+  @media (max-width: 560px) { nav ol { columns: 1; } }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Privacy Policy</h1>
+<p class="meta">Goal Tracker (Android package <code>com.tigerking.goaltracker</code>) ·
+  Effective 22 December 2026</p>
+
+<p>This policy explains what information the Goal Tracker app uses, where it is kept, and the choices you have.
+Goal Tracker is made by Truebit (“we”, “us”).</p>
+
+<div class="summary">
+  <strong>In short</strong>
+  <ul>
+    <li>Your tasks, calendar, notes and settings are stored <strong>on your device</strong>. We do not run servers and we never receive your data.</li>
+    <li>Cloud backup is <strong>optional</strong>. If you turn it on, backups go straight from your device to <strong>your own</strong> Google Drive or Microsoft OneDrive.</li>
+    <li>Location is used <strong>only</strong> for the optional Hybrid Working auto-tick. It is used to check whether you are at the office location you saved. Your movements are not recorded or shared.</li>
+    <li>No ads, no analytics, no tracking, and we never sell or share your data.</li>
+  </ul>
+</div>
+
+<nav>
+  <ol>
+    <li><a href="#on-device">Information stored on your device</a></li>
+    <li><a href="#location">Location</a></li>
+    <li><a href="#cloud-backup">Optional cloud backup</a></li>
+    <li><a href="#android-backup">Android backup and device transfer</a></li>
+    <li><a href="#notifications">Notifications and alarms</a></li>
+    <li><a href="#diagnostics">Diagnostic logs</a></li>
+    <li><a href="#permissions">Permissions</a></li>
+    <li><a href="#sharing">Sharing and third parties</a></li>
+    <li><a href="#retention">Keeping and deleting your data</a></li>
+    <li><a href="#security">Security</a></li>
+    <li><a href="#children">Children</a></li>
+    <li><a href="#changes">Changes and contact</a></li>
+  </ol>
+</nav>
+
+<h2 id="on-device">1. Information stored on your device</h2>
+<p>Everything you enter is saved in the app’s private storage on your device. Other apps cannot read it. It includes:</p>
+<ul>
+  <li>tasks and habits, and the days you tick them off;</li>
+  <li>calendar events, reminders, day notes and stickers;</li>
+  <li>Pomodoro (focus timer) sessions;</li>
+  <li>the display name you enter in your profile;</li>
+  <li>app settings, including Hybrid Working settings: office-day target, holidays and leave you mark, and an office location if you save one.</li>
+</ul>
+<p>This information is not sent to us.</p>
+
+<h2 id="location">2. Location</h2>
+<p>Location is used only by the <strong>Hybrid Working</strong> feature. That feature can tick an office day on your
+Hybrid Working task when you are at your office. Location is never used for anything else, such as ads or analytics.</p>
+
+<h3>Saving your office</h3>
+<p>When you tap <em>Set office to my current location</em> or <em>Use current</em>, the app reads your current precise
+location once. It saves that point (latitude and longitude) and a radius you choose as your office. You can
+remove it any time with <em>Clear</em>.</p>
+
+<h3>Auto-tick when you open the app</h3>
+<p>With <em>Auto-tick at office</em> turned on, the app reads your location once when you open it on a workday. It
+compares that reading with your saved office. The reading is used for that check and then discarded; it is not stored.</p>
+
+<h3>Tick without opening the app (Android, optional, “Allow all the time”)</h3>
+<p>If you turn on <em>Tick without opening the app</em>, the app asks Android for location access
+<strong>even when the app is closed or not in use</strong>. It shows an explanation first, and asks only after you agree. The app then registers an
+area around your saved office with Android’s location service (Google Play services geofencing). When you have been
+inside that area for a few minutes, Android tells the app, which ticks today and shows a notification with an
+<em>Undo</em> button.</p>
+<ul>
+  <li>The app does not track your route or keep a history of where you have been. It only learns that you arrived at the office area.</li>
+  <li>The app sets a daily alarm on workdays to make sure the office area stays registered.</li>
+  <li>Watching the area is done by Google Play services on your device, under
+    <a href="https://policies.google.com/privacy">Google’s Privacy Policy</a>.</li>
+</ul>
+
+<div class="note">
+  <strong>Turning location off.</strong> Turn off <em>Tick without opening the app</em> or <em>Auto-tick at office</em>
+  in the Hybrid Working dialog, or tap <em>Clear</em> to delete the saved office. You can also change Goal Tracker’s
+  location permission at any time in your device’s Settings. The rest of the app works without location.
+</div>
+
+<h2 id="cloud-backup">3. Optional cloud backup</h2>
+<p>You can back up your data to <strong>Google Drive</strong> or <strong>Microsoft OneDrive</strong>, once or daily.
+This is off until you sign in. Backups go directly from your device to your own account; we have no access to them.</p>
+
+<h3>What is backed up</h3>
+<p>One backup file containing:</p>
+<ul>
+  <li>your tasks and ticks, calendar events and reminders, notes and Pomodoro sessions;</li>
+  <li>your settings, including Hybrid Working settings and your saved office location;</li>
+  <li>your profile name, your device’s name, the app version and the backup date. These help you recognise backups when restoring.</li>
+</ul>
+
+<h3>What the app can access in your account</h3>
+<table>
+  <tr><th>Service</th><th>Access requested</th><th>Why</th></tr>
+  <tr>
+    <td>Google Drive</td>
+    <td><code>drive.appdata</code>, <code>email</code>, <code>profile</code></td>
+    <td>Read and write the app’s own hidden backup folder. The app <strong>cannot see your other Drive files</strong>.
+      Your email, name and photo show which account is connected.</td>
+  </tr>
+  <tr>
+    <td>Microsoft OneDrive</td>
+    <td><code>Files.ReadWrite.AppFolder</code>, <code>User.Read</code>, <code>offline_access</code></td>
+    <td>Read and write only the app’s own folder (under <em>Apps</em> in your OneDrive).
+      Your email, name and photo show which account is connected. Offline access keeps daily backups working without signing in again.</td>
+  </tr>
+</table>
+<p>Sign-in tokens are kept in your device’s secure storage and are only sent to Google or Microsoft. Your use of
+these services is also covered by the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and the
+<a href="https://privacy.microsoft.com/privacystatement">Microsoft Privacy Statement</a>.</p>
+
+<h2 id="android-backup">4. Android backup and device transfer</h2>
+<p>Goal Tracker allows Android’s own backup service. If backup is on in your device settings, Android may save the app’s data to your
+Google account. It then restores that data when you reinstall the app or move to a new phone. This is managed by
+Android and Google, not by us, and you can turn it off in your device’s backup settings.</p>
+
+<h2 id="notifications">5. Notifications and alarms</h2>
+<p>The app uses notifications and alarms for reminders, the focus timer and the office-day notification. They are
+scheduled on your device; nothing about them is sent to us.</p>
+
+<h2 id="diagnostics">6. Diagnostic logs</h2>
+<p>The app keeps a short technical log on your device to help fix problems. Email addresses, sign-in tokens and
+file paths are removed before anything is written. Logs are <strong>never sent automatically</strong>. You can view them
+in <em>Profile → Diagnostics &amp; logs</em>. If you choose to export them, you decide where they go through your
+device’s share sheet.</p>
+
+<h2 id="permissions">7. Permissions</h2>
+<table>
+  <tr><th>Permission</th><th>Used for</th></tr>
+  <tr><td>Precise and approximate location</td><td>Saving your office and checking whether you are there (section 2)</td></tr>
+  <tr><td>Background location (“Allow all the time”)</td><td>Optional: ticking office days while the app is closed (Android)</td></tr>
+  <tr><td>Internet and network state</td><td>Optional cloud backup and sign-in only</td></tr>
+  <tr><td>Notifications, exact alarms, full-screen alerts, vibration, wake lock</td><td>Reminders, the focus timer and the office-day notification</td></tr>
+  <tr><td>Run at start-up</td><td>Re-scheduling reminders and re-registering the office area after your device restarts</td></tr>
+</table>
+
+<h2 id="sharing">8. Sharing and third parties</h2>
+<ul>
+  <li>We do not sell, rent or share your information with anyone.</li>
+  <li>The app contains no advertising, analytics or tracking.</li>
+  <li>The only outside services involved are the ones you choose: Google Drive or OneDrive for backup, and Google Play
+    services for the optional office area on Android.</li>
+</ul>
+
+<h2 id="retention">9. Keeping and deleting your data</h2>
+<ul>
+  <li><strong>On your device:</strong> data stays until you delete it in the app, clear the app’s storage, or uninstall the app.</li>
+  <li><strong>Office location:</strong> tap <em>Clear</em> in the Hybrid Working dialog.</li>
+  <li><strong>Google Drive backup:</strong> in Google Drive on the web, open <em>Settings → Manage apps</em>, find Goal
+    Tracker, and choose <em>Delete hidden app data</em>.</li>
+  <li><strong>OneDrive backup:</strong> delete the app’s folder under <em>Apps</em> in your OneDrive.</li>
+  <li><strong>Disconnecting a cloud account:</strong> sign out in the app, and remove the app’s access in your Google or Microsoft
+    account’s security settings.</li>
+</ul>
+<p>Because we never receive your data, we have nothing to delete on our side. If you have questions, contact us below.</p>
+
+<h2 id="security">10. Security</h2>
+<p>Your data is kept in the app’s private storage, which Android protects from other apps. Cloud backup and sign-in
+use encrypted connections (HTTPS), and sign-in tokens are kept in secure storage. No method of storage or
+transfer is perfectly secure, but we design the app to keep your data on your device and in accounts you control.</p>
+
+<h2 id="children">11. Children</h2>
+<p>Goal Tracker is not directed at children under 13, and we do not knowingly collect information from children.</p>
+
+<h2 id="changes">12. Changes and contact</h2>
+<p>If this policy changes, we will update this page and its effective date. Important changes will also be noted in the app’s release notes.</p>
+<p>Questions or requests: <a href="mailto:ajay.tripathi@outlook.com">ajay.tripathi@outlook.com</a></p>
+
+</main>
+</body>
+</html>

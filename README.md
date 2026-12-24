@@ -22,6 +22,8 @@ assets/
     templates.js           # Page/blog templates + registerTemplate()
     util.js                # DOM helper, URL sanitizer, cached fetchers
   img/                     # Local images and SVG assets
+goal-tracker/
+  privacy/index.html       # Standalone static privacy policy for the Goal Tracker app (outside the CMS)
 content/
   site.json                # Site title, logo, theme, nav, contact, footer, social
   pages.json               # Page index (slug, title, template, file, show_in_nav, order)
