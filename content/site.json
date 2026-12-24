@@ -1,32 +1,74 @@
 {
   "title": "Interbeing",
-  "description": "A fast, zero-build static site powered by JSON and Markdown.",
-  "logo": "assets/img/logo.svg",
-  "theme": {
-    "mode": "auto",
-    "preset": "indigo",
-    "colors": {},
-    "darkColors": {},
-    "fonts": {
-      "body": "",
-      "heading": "",
-      "google": []
+  "tagline": "meditation, yoga and better sleep",
+  "url": "https://www.interbeing.co.in",
+  "description": "Practical guides to meditation, gentle yoga, breathing and sleep, with clear steps and links to the research.",
+  "blogDescription": "Practices you can try today, and an honest look at what the research says about them.",
+  "disclaimer": "Articles here are general information, not medical advice. If you have a health condition, are pregnant, or have symptoms that worry you, talk to a qualified health professional first.",
+  "topics": [
+    {
+      "slug": "meditation",
+      "title": "Meditation",
+      "description": "Simple ways to sit, notice and return, for beginners and beyond."
+    },
+    {
+      "slug": "yoga",
+      "title": "Yoga",
+      "description": "Gentle movement and guided rest that need little space or equipment."
+    },
+    {
+      "slug": "sleep",
+      "title": "Sleep",
+      "description": "Habits and wind-down practices for calmer evenings."
+    },
+    {
+      "slug": "breathwork",
+      "title": "Breathwork",
+      "description": "Slow, comfortable breathing you can do anywhere."
     }
-  },
-  "nav": [],
-  "contact": {
-    "email": "hello@example.com",
-    "formspree": "https://formspree.io/f/your-form-id"
-  },
-  "footer": {
-    "text": "© {year} Interbeing. Built with zero-build HTML, CSS & JS.",
-    "links": [
-      { "label": "About", "href": "/about" },
-      { "label": "Blog", "href": "/blog" },
-      { "label": "Contact", "href": "/contact" }
-    ]
-  },
-  "social": [
-    { "label": "GitHub", "href": "https://github.com/inajay/inajay.github.io" }
+  ],
+  "nav": [
+    {
+      "label": "Blog",
+      "href": "/blog/"
+    },
+    {
+      "label": "Meditation",
+      "href": "/topics/meditation/"
+    },
+    {
+      "label": "Yoga",
+      "href": "/topics/yoga/"
+    },
+    {
+      "label": "Sleep",
+      "href": "/topics/sleep/"
+    },
+    {
+      "label": "Breathwork",
+      "href": "/topics/breathwork/"
+    },
+    {
+      "label": "About",
+      "href": "/about/"
+    }
+  ],
+  "footerLinks": [
+    {
+      "label": "About",
+      "href": "/about/"
+    },
+    {
+      "label": "Blog",
+      "href": "/blog/"
+    },
+    {
+      "label": "RSS feed",
+      "href": "/feed.xml"
+    },
+    {
+      "label": "GitHub",
+      "href": "https://github.com/inajay/inajay.github.io"
+    }
   ]
 }

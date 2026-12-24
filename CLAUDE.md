@@ -1,0 +1,14 @@
+# Interbeing blog
+
+Static site at www.interbeing.co.in, served by GitHub Pages from the root of `main`. Pushing to `main` publishes it.
+
+## Rules
+- **Never edit, move or delete `goal-tracker/`** unless the user asks for that specifically. The Play Store links to its privacy policy.
+- Leave `CNAME` and `.nojekyll` alone.
+- Never push without the user's yes to that change.
+- To write or publish an article, follow `.claude/skills/new-post/SKILL.md`.
+
+## How it works
+- Edit `content/`, `assets/` and `tools/`. The generated pages (`index.html`, `404.html`, `about/`, `blog/`, `topics/`, `sitemap.xml`, `feed.xml`, `robots.txt`) are committed, but never edited by hand.
+- `node tools/build.mjs` builds the live pages. `--preview` builds `_site/` with drafts. `--check` validates everything.
+- `node --test` runs the tests. Node only, no packages to install.

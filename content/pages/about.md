@@ -1,26 +1,19 @@
 ---
 title: About
-subtitle: How this lightweight static CMS works
-description: Overview of the zero-build static CMS architecture for GitHub Pages.
+subtitle: Practical guides to meditation, yoga, breathing and sleep.
+description: What Interbeing is for, how its articles are made and checked, and when to talk to a health professional instead.
 ---
 
-This site runs on a tiny, dependency-free static CMS built with vanilla HTML, CSS, and ES modules.
+Interbeing is a small blog for people who want to feel a little calmer, move gently and rest better. Every practice here is something you can try at home, without special equipment.
 
-## Why no build step?
+## How articles are made
 
-Static site generators are great until a dependency breaks two years later when you just want to edit a paragraph. By loading `content/site.json`, `content/pages.json`, and Markdown files directly in the browser:
+- **Drafted with AI help.** Articles are written with Claude, an AI assistant. A person approves each one before it is published.
+- **Checked against sources.** Health claims come from published studies or official health bodies. Each article lists its sources at the end, so you can read them yourself.
+- **Honest about limits.** Many studies of meditation and yoga are small or low quality. When the evidence is weak, the article says so.
 
-- **Zero tooling required** — edit files right on GitHub or in any text editor.
-- **Safe by default** — raw HTML inside Markdown is escaped automatically.
-- **Themeable** — swap color presets, fonts, and light/dark mode from `content/site.json`.
+## What this site is not
 
-## Built-in templates
+This is general information, not medical advice, diagnosis or treatment. Meditation, yoga and sleep habits can support your wellbeing, but they do not replace care from a doctor or therapist.
 
-1. `landing` — stackable blocks (`hero`, `cards`, `columns`, `gallery`, `cta`, `text`, `image`).
-2. `article` — clean, readable prose for documentation and essays.
-3. `gallery` — responsive image grid with captions.
-4. `blog-index` — tag-filterable post listing sorted newest first.
-5. `contact` — accessible contact form wired to Formspree.
-6. `blank` — minimal container for custom layouts.
-
-> Tip: Want to add a new page? Drop a `.md` or `.json` file into `content/pages/` and register it in `content/pages.json`.
+Talk to a health professional if you have had trouble sleeping for several weeks, live with a health condition, are pregnant, or feel worse after a practice. If you are thinking about harming yourself, contact your local emergency number or a crisis helpline straight away.
