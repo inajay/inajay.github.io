@@ -4,7 +4,7 @@ Static site at www.interbeing.co.in, served by GitHub Pages from the root of `ma
 
 ## Rules
 - **Never edit, move or delete `goal-tracker/`** unless the user asks for that specifically. The Play Store links to its privacy policy.
-- Leave `CNAME` and `.nojekyll` alone.
+- Leave `CNAME`, `.nojekyll` and `google3b51cdfd530c5be4.html` (Google Search Console ownership proof) alone.
 - Never push without the user's yes to that change.
 - To write or publish an article, follow `.claude/skills/new-post/SKILL.md`.
 
