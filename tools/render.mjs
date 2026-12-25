@@ -59,8 +59,17 @@ ${body}
 </main>
 <footer class="site-footer">
 <div class="container">
+<div class="footer-main">
+<div>
+<p class="footer-brand"><img src="/assets/img/logo.svg" alt="" width="34" height="34">${e(site.title)}</p>
+<p>${e(site.footerText)}</p>
+</div>
+<div>
+<p class="footer-title">Please note</p>
 <p>${e(site.disclaimer)}</p>
-<div class="footer-inner">
+</div>
+</div>
+<div class="footer-base">
 <span>© ${year} ${e(site.title)}</span>${site.footerLinks.length ? `
 <nav class="footer-links" aria-label="Footer">${site.footerLinks.map(l => `<a href="${e(l.href)}">${e(l.label)}</a>`).join('')}</nav>` : ''}
 </div>

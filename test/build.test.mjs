@@ -8,7 +8,7 @@ import { assertSafeOutput, checkLinks, loadContent, validate } from '../tools/bu
 import { renderSite } from '../tools/render.mjs';
 
 const site = {
-  title: 'T', tagline: 't', url: 'https://example.test', description: 'd', blogDescription: 'b', disclaimer: 'x',
+  title: 'T', tagline: 't', url: 'https://example.test', description: 'd', blogDescription: 'b', disclaimer: 'x', footerText: 'f',
   topics: [{ slug: 'sleep', title: 'Sleep', description: 's' }], nav: [], footerLinks: []
 };
 const home = { title: 'H', text: 't', breathLabel: 'b', actions: [] };
