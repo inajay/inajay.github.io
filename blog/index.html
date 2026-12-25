@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Interbeing" href="/feed.xml">
-<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);try{if(localStorage.getItem('view')==='list')document.documentElement.setAttribute('data-view','list')}catch(e){}})()</script>
 <link rel="stylesheet" href="/assets/css/site.css">
 <script src="/assets/js/site.js" defer></script>
 </head>
@@ -39,44 +39,52 @@
 </div>
 </header>
 <main id="main" tabindex="-1">
-<header class="page-head prose"><h1>Blog</h1><p class="lede">Practices you can try today, and an honest look at what the research says about them.</p></header><div class="section prose"><ul class="post-list">
+<header class="page-head container list-head"><div><h1>Blog</h1><p class="lede">Practices you can try today, and an honest look at what the research says about them.</p></div>
+<div class="view-switch" role="group" aria-label="Article layout"><button type="button" data-set-view="cards" aria-pressed="true">Cards</button><button type="button" data-set-view="list" aria-pressed="false">List</button></div></header><div class="section container"><ul class="post-list post-cards">
 <li class="post-item">
+<img class="card-art" src="/assets/img/posts/mindful-walking-live-in-the-present.svg" alt="" width="1200" height="630" loading="lazy">
 <p class="post-meta"><a href="/topics/meditation/">Meditation</a></p>
 <h2><a href="/blog/mindful-walking-live-in-the-present/">Mindful walking: a simple way to live in the present</a></h2>
 <p>You already walk every day. Here is how to use a 10-minute walk to come back to the present, one step at a time.</p>
 <p class="post-meta">3 min read</p>
 </li>
 <li class="post-item">
+<img class="card-art" src="/assets/img/posts/meditation-for-beginners.svg" alt="" width="1200" height="630" loading="lazy">
 <p class="post-meta"><a href="/topics/meditation/">Meditation</a>, <a href="/topics/breathwork/">Breathwork</a></p>
 <h2><a href="/blog/meditation-for-beginners/">Meditation for beginners: a 10-minute breath practice</a></h2>
 <p>A simple seated practice for your first week of meditation, with what to do when your mind wanders.</p>
 <p class="post-meta">2 min read</p>
 </li>
 <li class="post-item">
+<img class="card-art" src="/assets/img/posts/body-scan-meditation.svg" alt="" width="1200" height="630" loading="lazy">
 <p class="post-meta"><a href="/topics/meditation/">Meditation</a>, <a href="/topics/sleep/">Sleep</a></p>
 <h2><a href="/blog/body-scan-meditation/">Body scan meditation, step by step</a></h2>
 <p>Move your attention slowly from your feet to your head. A lying-down practice that suits the end of the day.</p>
 <p class="post-meta">2 min read</p>
 </li>
 <li class="post-item">
+<img class="card-art" src="/assets/img/posts/what-research-says-about-meditation.svg" alt="" width="1200" height="630" loading="lazy">
 <p class="post-meta"><a href="/topics/meditation/">Meditation</a></p>
 <h2><a href="/blog/what-research-says-about-meditation/">What research does and doesn&#39;t show about meditation</a></h2>
 <p>The evidence on anxiety, low mood, pain, sleep and side effects, with the numbers and their limits.</p>
 <p class="post-meta">2 min read</p>
 </li>
 <li class="post-item">
+<img class="card-art" src="/assets/img/posts/yoga-nidra-guided-rest.svg" alt="" width="1200" height="630" loading="lazy">
 <p class="post-meta"><a href="/topics/yoga/">Yoga</a>, <a href="/topics/sleep/">Sleep</a>, <a href="/topics/meditation/">Meditation</a></p>
 <h2><a href="/blog/yoga-nidra-guided-rest/">Yoga nidra: a guided rest practice</a></h2>
 <p>Yoga nidra means yogic sleep. You lie still and follow a set sequence. Here is a 20-minute script to use at home.</p>
 <p class="post-meta">2 min read</p>
 </li>
 <li class="post-item">
+<img class="card-art" src="/assets/img/posts/gentle-evening-yoga.svg" alt="" width="1200" height="630" loading="lazy">
 <p class="post-meta"><a href="/topics/yoga/">Yoga</a>, <a href="/topics/sleep/">Sleep</a></p>
 <h2><a href="/blog/gentle-evening-yoga/">A gentle 15-minute evening yoga sequence</a></h2>
 <p>Seven slow, floor-based poses to ease out of the day, with timings and an easier option for each one.</p>
 <p class="post-meta">2 min read</p>
 </li>
 <li class="post-item">
+<img class="card-art" src="/assets/img/posts/sleep-habits-that-help.svg" alt="" width="1200" height="630" loading="lazy">
 <p class="post-meta"><a href="/topics/sleep/">Sleep</a></p>
 <h2><a href="/blog/sleep-habits-that-help/">Sleep habits that have evidence behind them</a></h2>
 <p>Which everyday habits are worth changing, how late is too late for coffee, and what to do when habits aren&#39;t enough.</p>

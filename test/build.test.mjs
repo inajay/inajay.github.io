@@ -14,12 +14,16 @@ const site = {
 const home = { title: 'H', text: 't', breathLabel: 'b', actions: [] };
 const good = '---\ntitle: A <b>\ndate: 2026-01-02\ntopics: [sleep]\nsummary: "A summary that is comfortably longer than fifty characters."\n---\nHi\n\n## Sources\n\n- [a](https://a.test/)\n- [b](https://b.test/)\n';
 
-function fixture(files) {
+const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630"><rect width="9" height="9" fill="url(#a)"/></svg>';
+
+function fixture(files, art = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'site-'));
   for (const d of ['pages', 'posts', 'drafts']) fs.mkdirSync(path.join(root, 'content', d), { recursive: true });
   fs.writeFileSync(path.join(root, 'content/site.json'), JSON.stringify(site));
   fs.writeFileSync(path.join(root, 'content/pages/home.json'), JSON.stringify(home));
   for (const [f, t] of Object.entries(files)) fs.writeFileSync(path.join(root, 'content', f), t);
+  fs.mkdirSync(path.join(root, 'assets/img/posts'), { recursive: true });
+  for (const [f, t] of Object.entries(art)) fs.writeFileSync(path.join(root, f), t);
   return root;
 }
 
@@ -62,7 +66,7 @@ test('protected paths are refused', () => {
 });
 
 test('validation reports each problem', () => {
-  const root = fixture({ 'posts/good.md': good, 'posts/bad.md': '---\ntopics: [nope]\ndate: 2026-02-31\n---\n# Big', 'posts/future.md': good.replace('2026-01-02', '2099-01-01') });
+  const root = fixture({ 'posts/good.md': good, 'posts/bad.md': '---\ntopics: [nope]\ndate: 2026-02-31\n---\n# Big', 'posts/future.md': good.replace('2026-01-02', '2099-01-01') }, { 'assets/img/posts/good.svg': svg });
   const content = loadContent(root);
   assert.doesNotThrow(() => renderSite(content));
   const errors = validate(content, '2026-06-01').join('\n');
@@ -74,4 +78,40 @@ test('validation reports each problem', () => {
 test('broken local links are found', () => {
   const files = new Map([['index.html', '<a href="/nope/"></a><a href="#x"></a><a href="https://a.test/"></a>']]);
   assert.equal(checkLinks(files, os.tmpdir()).length, 2);
+});
+
+test('cards use the article artwork, or the topic artwork when there is none', () => {
+  const root = fixture({ 'posts/own.md': good, 'posts/none.md': good }, { 'assets/img/posts/own.svg': svg });
+  const blog = renderSite(loadContent(root)).get('blog/index.html');
+  assert.match(blog, /class="card-art" src="\/assets\/img\/posts\/own\.svg"/);
+  assert.match(blog, /class="card-art" src="\/assets\/img\/topics\/sleep\.svg"/);
+});
+
+test('draft artwork is read from drafts and stays out of the live build', () => {
+  const root = fixture({ 'posts/live.md': good, 'drafts/secret.md': good }, { 'content/drafts/secret.svg': svg });
+  assert.ok(![...renderSite(loadContent(root)).values()].some(t => t.includes('secret')));
+  const draft = loadContent(root, { drafts: true }).posts.find(p => p.draft);
+  assert.equal(draft.art, '/assets/img/posts/secret.svg');
+  assert.equal(draft.artFile, 'content/drafts/secret.svg');
+});
+
+test('missing and unsafe artwork is reported', () => {
+  const bad = { script: '<script>x</script>', handler: '<g onload="x"/>', remote: '<image href="https://a.test/x.png"/>', css: '<g style="fill:url(https://a.test)"/>' };
+  const files = { 'posts/missing.md': good, 'posts/safe.md': good, 'posts/shape.md': good };
+  const art = { 'assets/img/posts/safe.svg': svg, 'assets/img/posts/shape.svg': '<svg viewBox="0 0 10 10"></svg>' };
+  for (const [name, inner] of Object.entries(bad)) {
+    files[`posts/${name}.md`] = good;
+    art[`assets/img/posts/${name}.svg`] = svg.replace('</svg>', `${inner}</svg>`);
+  }
+  const errors = validate(loadContent(fixture(files, art)), '2026-06-01');
+  assert.ok(errors.some(e => e.includes('missing.md: needs artwork')));
+  assert.ok(errors.some(e => e.includes('shape.svg must be an SVG with viewBox')));
+  for (const name of Object.keys(bad)) assert.ok(errors.some(e => e.includes(`${name}.svg must not contain`)), name);
+  assert.ok(!errors.some(e => e.includes('safe')));
+});
+
+test('the layout switch appears only on pages that list articles', () => {
+  const files = renderSite(loadContent(fixture({ 'posts/live.md': good })));
+  const withSwitch = [...files].filter(([, t]) => t.includes('class="view-switch"')).map(([f]) => f).sort();
+  assert.deepEqual(withSwitch, ['blog/index.html', 'topics/sleep/index.html']);
 });

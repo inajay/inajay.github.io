@@ -10,9 +10,9 @@ Other things to ask: "What drafts are waiting?", "Publish the walking meditation
 
 ## Posting by hand
 
-1. Add `content/posts/my-post.md`, using an existing post as a pattern.
+1. Add `content/posts/my-post.md`, using an existing post as a pattern, and its picture at `assets/img/posts/my-post.svg` (1200×630).
 2. Run `node tools/build.mjs`, then `node tools/build.mjs --check`.
-3. Commit the post and the generated pages, then push.
+3. Commit the post, its picture and the generated pages, then push.
 
 ## Layout
 
@@ -22,7 +22,7 @@ content/
   ideas.md           Topic list for future articles
   pages/             home.json (home page text) and about.md
   posts/             Published articles
-  drafts/            Unpublished articles (git-ignored)
+  drafts/            Unpublished articles and their pictures (git-ignored)
 assets/              Stylesheet, small script, artwork, social images
 tools/               build.mjs (commands and checks), render.mjs (templates), markdown.mjs
 test/                Tests: node --test

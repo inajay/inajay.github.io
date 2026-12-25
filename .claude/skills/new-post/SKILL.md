@@ -46,18 +46,26 @@ Opening paragraph.
 
 **Safety:** no cure or treatment promises, invented quotes, testimonials, credentials or personal stories. Never advise stopping medication or treatment. Say who should take care or skip a practice, and when to see a professional. No diagnosis, supplement doses, breath-holding extremes or advanced poses.
 
+### Artwork: `content/drafts/<slug>.svg`
+Every article needs its own picture, or the build fails.
+- Start with `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" preserveAspectRatio="xMidYMid slice">`. Shapes only: no text, scripts, images or links to other files.
+- Match the flat style in `assets/img/posts/`: a plain background, two or three soft hills or shapes, and one clear subject.
+- Keep the subject in the middle, between y 170 and y 460, because the article banner crops the top and bottom.
+- Colours: sage `#d5e3d8 #a9c7b6 #6f9c86 #2f6350`, clay `#f4e3cd #d9825b #b98a6a`, night `#33475c #25364a #1d2b3a`, water `#d3e5e9 #5f97a8`.
+- Look at it in the preview, and redraw anything that looks wrong.
+
 ## 4. Preview
 1. Run `node tools/build.mjs --preview` and fix anything it reports.
-2. Start the `preview` server from `.claude/launch.json` and open `/blog/<slug>/`. Look at the page.
+2. Start the `preview` server from `.claude/launch.json` and open `/blog/<slug>/`. Look at the page, and at its card on `/blog/`.
 3. Show the user the preview, name the sources, and ask whether to publish. **Stop until they say yes.** Approval covers that one article only.
 
 ## 5. Publish, only after a yes
 1. Make sure the branch is `main` and run `git pull --ff-only`. If that fails, stop and tell the user.
-2. Set `date` to today, and move the file from `content/drafts/` to `content/posts/`. Tick the idea in `content/ideas.md` if it came from there.
+2. Set `date` to today, and move the file from `content/drafts/` to `content/posts/`, and its `.svg` to `assets/img/posts/`. Tick the idea in `content/ideas.md` if it came from there.
 3. Run `node tools/build.mjs`, `node tools/build.mjs --check` and `node --test`. All must pass.
 4. Run `git diff --exit-code HEAD -- goal-tracker CNAME .nojekyll`. If it reports a change, stop.
-5. Stage only blog files: `git add content/posts content/ideas.md index.html 404.html sitemap.xml feed.xml robots.txt about blog topics`. Review `git status`, commit as `post: <title>`, and push.
+5. Stage only blog files: `git add content/posts content/ideas.md assets/img/posts index.html 404.html sitemap.xml feed.xml robots.txt about blog topics`. Review `git status`, commit as `post: <title>`, and push.
 6. After a minute or two, confirm the live article returns 200, then give the user the link.
 
 ## Editing or removing a published post
-Edit the file in `content/posts/` and set `updated: YYYY-MM-DD` for real content changes. To remove one, delete the file. Then preview, get a yes, and publish as above.
+Edit the file in `content/posts/` and set `updated: YYYY-MM-DD` for real content changes. To remove one, delete the file and its artwork in `assets/img/posts/`. Then preview, get a yes, and publish as above.

@@ -32,7 +32,15 @@ export function loadContent(root = ROOT, { drafts = false } = {}) {
   const dir = path.join(root, 'content');
   const loadPosts = (sub, draft) => mdFiles(path.join(dir, sub)).map(f => {
     const { meta, body } = parseFrontMatter(read(path.join(dir, sub, f)));
-    return { ...meta, slug: f.slice(0, -3), file: `content/${sub}/${f}`, body, draft };
+    const slug = f.slice(0, -3);
+    // A draft's artwork sits next to it, so it stays out of git until the article is published.
+    const artFile = draft ? `content/drafts/${slug}.svg` : `assets/img/posts/${slug}.svg`;
+    const hasArt = fs.existsSync(path.join(root, artFile));
+    return {
+      ...meta, slug, file: `content/${sub}/${f}`, body, draft, artFile,
+      art: hasArt ? `/assets/img/posts/${slug}.svg` : null,
+      artSource: hasArt ? read(path.join(root, artFile)) : null
+    };
   });
   const posts = [...loadPosts('posts', false), ...(drafts ? loadPosts('drafts', true) : [])]
     .sort((a, b) => String(b.date).localeCompare(String(a.date)) || (a.order ?? 99) - (b.order ?? 99) || a.slug.localeCompare(b.slug));
@@ -46,6 +54,9 @@ export function loadContent(root = ROOT, { drafts = false } = {}) {
     pages, posts
   };
 }
+
+// Scripts, event handlers, embedded pages, and anything loaded from outside the file.
+const UNSAFE_SVG = /<script|<foreignObject|<!ENTITY|@import|\son\w+\s*=|(?:href|src)\s*=\s*["'](?!#)|url\(\s*["']?(?!["'#])/i;
 
 const localToday = () => new Date().toLocaleDateString('en-CA');
 
@@ -69,6 +80,9 @@ export function validate({ site, posts }, today = localToday()) {
     if (!Array.isArray(p.topics) || !p.topics.length) bad('needs "topics: [..]"');
     else for (const t of p.topics) if (!topics.has(t)) bad(`unknown topic "${t}" (use ${[...topics].join(', ')})`);
     if (/^#\s/m.test(p.body)) bad('use ## for headings; the title is added automatically');
+    if (!p.art) bad(`needs artwork at ${p.artFile}`);
+    else if (!/^\s*<svg\s/.test(p.artSource) || !p.artSource.includes('viewBox="0 0 1200 630"')) bad(`${p.artFile} must be an SVG with viewBox="0 0 1200 630"`);
+    else if (UNSAFE_SVG.test(p.artSource)) bad(`${p.artFile} must not contain scripts or load outside files`);
     const src = p.body.split(/^## Sources\s*$/m)[1];
     const links = new Set([...(src || '').matchAll(/\]\((https:\/\/[^)\s]+)\)/g)].map(m => m[1]));
     if (links.size < 2) bad('needs a "## Sources" section with at least two https links');
@@ -77,7 +91,7 @@ export function validate({ site, posts }, today = localToday()) {
 }
 
 /** Every local href/src in the generated pages must point at a page, asset or anchor that exists. */
-export function checkLinks(files, root = ROOT) {
+export function checkLinks(files, root = ROOT, extra = new Set()) {
   const errors = [];
   const clean = s => s.replace(/&amp;/g, '&');
   for (const [rel, html] of files) {
@@ -88,7 +102,7 @@ export function checkLinks(files, root = ROOT) {
       const [p, hash] = url.split('#');
       const local = p.split('?')[0].replace(/^\//, '');
       const target = p === '' ? rel : local === '' || local.endsWith('/') ? `${local}index.html` : local;
-      if (!files.has(target) && !fs.existsSync(path.join(root, target))) errors.push(`${rel}: broken link ${url}`);
+      if (!files.has(target) && !extra.has(target) && !fs.existsSync(path.join(root, target))) errors.push(`${rel}: broken link ${url}`);
       else if (hash && files.has(target) && !files.get(target).includes(`id="${hash}"`)) errors.push(`${rel}: missing anchor ${url}`);
     }
   }
@@ -131,7 +145,7 @@ function main() {
   const check = process.argv.includes('--check');
   const content = loadContent(ROOT, { drafts: preview });
   const files = renderSite(content, { preview });
-  const errors = [...validate(content), ...checkLinks(files)];
+  const errors = [...validate(content), ...checkLinks(files, ROOT, new Set(content.posts.filter(p => p.art).map(p => p.art.slice(1))))];
 
   if (check) {
     const outdated = [...files].filter(([rel, text]) => {
@@ -149,6 +163,10 @@ function main() {
     fs.rmSync(out, { recursive: true, force: true });
     writeAll(files, out);
     for (const d of ['assets', 'goal-tracker']) fs.cpSync(path.join(ROOT, d), path.join(out, d), { recursive: true });
+    for (const p of content.posts.filter(p => p.draft && p.art)) {
+      fs.mkdirSync(path.join(out, 'assets/img/posts'), { recursive: true });
+      fs.copyFileSync(path.join(ROOT, p.artFile), path.join(out, p.art));
+    }
     if (errors.length) fail(errors);
     console.log(`Preview ready in _site/ (${content.posts.filter(p => p.draft).length} draft(s) included).`);
     return;

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" preserveAspectRatio="xMidYMid slice">
+<rect width="1200" height="630" fill="#dfe9e4"/><rect x="316" y="175" width="62" height="265" rx="31" fill="#d9825b" opacity="0.14"/><rect x="400" y="175" width="62" height="265" rx="31" fill="#d9825b" opacity="0.2"/><rect x="484" y="175" width="62" height="265" rx="31" fill="#d9825b" opacity="0.28"/><rect x="568" y="175" width="62" height="265" rx="31" fill="#d9825b" opacity="0.4"/><rect x="652" y="175" width="62" height="265" rx="31" fill="#d9825b" opacity="0.28"/><rect x="736" y="175" width="62" height="265" rx="31" fill="#d9825b" opacity="0.2"/><rect x="820" y="175" width="62" height="265" rx="31" fill="#d9825b" opacity="0.14"/>
+<rect x="250" y="392" width="700" height="24" rx="12" fill="#6f9c86"/>
+<rect x="288" y="366" width="118" height="30" rx="15" fill="#f4e3cd"/>
+<g fill="#2f6350"><circle cx="352" cy="334" r="35"/>
+<path d="M392 344C440 312 520 306 590 322C680 338 780 344 852 346L858 312C860 298 884 298 886 314L890 392H400C388 380 384 356 392 344Z"/></g>
+<path d="M430 368C500 356 560 366 622 372" fill="none" stroke="#a9c7b6" stroke-width="9" stroke-linecap="round"/>
+</svg>

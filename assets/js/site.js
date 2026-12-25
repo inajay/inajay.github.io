@@ -1,4 +1,4 @@
-// Theme toggle, mobile menu and the pause button for the home page breathing circle.
+// Theme toggle, mobile menu, the Cards / List switch and the pause button for the home page breathing circle.
 const root = document.documentElement;
 root.classList.add('js');
 
@@ -24,3 +24,13 @@ breathBtn?.addEventListener('click', () => {
   const paused = document.querySelector('.breath').classList.toggle('paused');
   breathBtn.textContent = paused ? 'Resume circle' : 'Pause circle';
 });
+
+const viewBtns = document.querySelectorAll('[data-set-view]');
+const labelView = () => viewBtns.forEach(b =>
+  b.setAttribute('aria-pressed', String(b.dataset.setView === (root.dataset.view || 'cards'))));
+labelView();
+viewBtns.forEach(b => b.addEventListener('click', () => {
+  root.dataset.view = b.dataset.setView;
+  try { localStorage.setItem('view', b.dataset.setView); } catch {}
+  labelView();
+}));

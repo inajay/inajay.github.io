@@ -106,6 +106,27 @@ p { margin: 0 0 1.1em; }
 .post-meta { font-size: .95rem; }
 .draft { background: var(--clay); color: var(--bg); padding: .1rem .55rem; border-radius: 6px; font-weight: 600; }
 
+/* Article cards. The List view is the plain .post-list above. */
+.list-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1.25rem 2rem; }
+.list-head + .section { padding-top: 1rem; }
+.view-switch { display: none; flex: none; border: 1px solid var(--border); border-radius: 999px; padding: 3px; background: var(--surface); }
+.js .view-switch { display: inline-flex; }
+.view-switch button { font: inherit; font-size: .95rem; min-height: 38px; padding: .25rem 1.1rem; border: 0; border-radius: 999px; background: none; color: var(--text); cursor: pointer; }
+.view-switch button[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); font-weight: 600; }
+.view-switch button:focus-visible { border-radius: 999px; }
+[data-view="list"] .post-cards { max-width: 44rem; }
+[data-view="list"] .card-art { display: none; }
+:root:not([data-view="list"]) .post-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 1.5rem; }
+:root:not([data-view="list"]) .post-cards .post-item { position: relative; display: flex; flex-direction: column; padding: 0 1.25rem 1.1rem; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+:root:not([data-view="list"]) .post-cards .post-item:hover { border-color: var(--accent); }
+:root:not([data-view="list"]) .post-cards .post-item:has(h2 a:focus-visible) { outline: 3px solid var(--clay); outline-offset: 3px; }
+:root:not([data-view="list"]) .post-cards h2 { font-size: 1.3rem; }
+:root:not([data-view="list"]) .post-cards h2 a::after { content: ""; position: absolute; inset: 0; }
+:root:not([data-view="list"]) .post-cards h2 a:focus-visible { outline: none; }
+:root:not([data-view="list"]) .post-cards .post-meta a { position: relative; z-index: 1; }
+:root:not([data-view="list"]) .post-cards .post-meta:last-child { margin-top: auto; padding-top: .6rem; }
+.card-art { width: calc(100% + 2.5rem); max-width: none; margin: 0 -1.25rem 1rem; }
+
 .topics { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.75rem 1.25rem; }
 .topics a { display: block; color: var(--text); text-decoration: none; }
 .topics img { border-radius: var(--radius); margin-bottom: .8rem; }

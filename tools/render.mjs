@@ -38,7 +38,7 @@ ${noindex || preview ? '<meta name="robots" content="noindex">' : `<link rel="ca
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="${e(site.title)}" href="/feed.xml">
-<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);try{if(localStorage.getItem('view')==='list')document.documentElement.setAttribute('data-view','list')}catch(e){}})()</script>
 <link rel="stylesheet" href="/assets/css/site.css">
 <script src="/assets/js/site.js" defer></script>
 ${head}</head>
@@ -72,10 +72,12 @@ ${body}
   }
 
   const topicLinks = p => p.topics.map(t => `<a href="/topics/${e(t)}/">${e(topicOf(t).title)}</a>`).join(', ');
-  const postList = (list, level = 2) => list.length
-    ? `<ul class="post-list">${list.map(p => `
+  // An article's own artwork, or its topic's artwork if it has none yet.
+  const artFor = p => p.art || `/assets/img/topics/${p.topics[0]}.svg`;
+  const postList = (list, level = 2, cards = false) => list.length
+    ? `<ul class="post-list${cards ? ' post-cards' : ''}">${list.map(p => `
 <li class="post-item">
-<p class="post-meta">${p.draft ? '<span class="draft">Draft</span> ' : ''}${topicLinks(p)}</p>
+${cards ? `<img class="card-art" src="${e(artFor(p))}" alt="" width="1200" height="630" loading="lazy">\n` : ''}<p class="post-meta">${p.draft ? '<span class="draft">Draft</span> ' : ''}${topicLinks(p)}</p>
 <h${level}><a href="/blog/${e(p.slug)}/">${e(p.title)}</a></h${level}>
 <p>${e(p.summary)}</p>
 <p class="post-meta">${readingTime(p.body)} min read</p>
@@ -83,6 +85,10 @@ ${body}
 </ul>`
     : '<p class="muted">Nothing here yet. New articles are on the way.</p>';
   const pageHead = (title, sub) => `<header class="page-head prose"><h1>${e(title)}</h1>${sub ? `<p class="lede">${e(sub)}</p>` : ''}</header>`;
+
+  // Header for pages that list articles, with the Cards / List switch at the top right.
+  const listHead = (title, sub, list) => `<header class="page-head container list-head"><div><h1>${e(title)}</h1><p class="lede">${e(sub)}</p></div>${list.length ? `
+<div class="view-switch" role="group" aria-label="Article layout"><button type="button" data-set-view="cards" aria-pressed="true">Cards</button><button type="button" data-set-view="list" aria-pressed="false">List</button></div>` : ''}</header>`;
 
   // Home
   files.set('index.html', layout({
@@ -121,13 +127,14 @@ ${body}
   // Blog index and topics
   files.set('blog/index.html', layout({
     path: '/blog/', title: 'Blog', description: site.blogDescription,
-    body: `${pageHead('Blog', site.blogDescription)}<div class="section prose">${postList(posts)}</div>`
+    body: `${listHead('Blog', site.blogDescription, posts)}<div class="section container">${postList(posts, 2, true)}</div>`
   }));
   for (const t of site.topics) {
+    const list = posts.filter(p => p.topics.includes(t.slug));
     files.set(`topics/${t.slug}/index.html`, layout({
       path: `/topics/${t.slug}/`, title: t.title, description: t.description, topic: t.slug,
       body: `<img class="banner" src="/assets/img/topics/${e(t.slug)}.svg" alt="" width="1200" height="630">
-${pageHead(t.title, t.description)}<div class="section prose">${postList(posts.filter(p => p.topics.includes(t.slug)))}</div>`
+${listHead(t.title, t.description, list)}<div class="section container">${postList(list, 2, true)}</div>`
     }));
   }
 
@@ -155,7 +162,7 @@ ${pageHead(t.title, t.description)}<div class="section prose">${postList(posts.f
       path, title: p.title, description: p.summary, topic: p.topics[0], type: 'article',
       head: `<meta property="article:published_time" content="${e(p.date)}">\n<script type="application/ld+json">${json(ld)}</script>\n`,
       body: `<article>
-<img class="banner" src="/assets/img/topics/${e(p.topics[0])}.svg" alt="" width="1200" height="630">
+<img class="banner" src="${e(artFor(p))}" alt="" width="1200" height="630">
 <header class="page-head prose">
 <p class="post-meta">${p.draft ? '<span class="draft">Draft</span> ' : ''}${topicLinks(p)}</p>
 <h1>${e(p.title)}</h1>

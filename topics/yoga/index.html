@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Interbeing" href="/feed.xml">
-<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);try{if(localStorage.getItem('view')==='list')document.documentElement.setAttribute('data-view','list')}catch(e){}})()</script>
 <link rel="stylesheet" href="/assets/css/site.css">
 <script src="/assets/js/site.js" defer></script>
 </head>
@@ -40,14 +40,17 @@
 </header>
 <main id="main" tabindex="-1">
 <img class="banner" src="/assets/img/topics/yoga.svg" alt="" width="1200" height="630">
-<header class="page-head prose"><h1>Yoga</h1><p class="lede">Gentle movement and guided rest that need little space or equipment.</p></header><div class="section prose"><ul class="post-list">
+<header class="page-head container list-head"><div><h1>Yoga</h1><p class="lede">Gentle movement and guided rest that need little space or equipment.</p></div>
+<div class="view-switch" role="group" aria-label="Article layout"><button type="button" data-set-view="cards" aria-pressed="true">Cards</button><button type="button" data-set-view="list" aria-pressed="false">List</button></div></header><div class="section container"><ul class="post-list post-cards">
 <li class="post-item">
+<img class="card-art" src="/assets/img/posts/yoga-nidra-guided-rest.svg" alt="" width="1200" height="630" loading="lazy">
 <p class="post-meta"><a href="/topics/yoga/">Yoga</a>, <a href="/topics/sleep/">Sleep</a>, <a href="/topics/meditation/">Meditation</a></p>
 <h2><a href="/blog/yoga-nidra-guided-rest/">Yoga nidra: a guided rest practice</a></h2>
 <p>Yoga nidra means yogic sleep. You lie still and follow a set sequence. Here is a 20-minute script to use at home.</p>
 <p class="post-meta">2 min read</p>
 </li>
 <li class="post-item">
+<img class="card-art" src="/assets/img/posts/gentle-evening-yoga.svg" alt="" width="1200" height="630" loading="lazy">
 <p class="post-meta"><a href="/topics/yoga/">Yoga</a>, <a href="/topics/sleep/">Sleep</a></p>
 <h2><a href="/blog/gentle-evening-yoga/">A gentle 15-minute evening yoga sequence</a></h2>
 <p>Seven slow, floor-based poses to ease out of the day, with timings and an easier option for each one.</p>
