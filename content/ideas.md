@@ -3,7 +3,7 @@
 The weekly draft takes the first unticked line. Add, remove or reorder freely.
 
 - [ ] Slow breathing: a five-minute practice at six breaths a minute, and what studies show
-- [ ] Walking meditation for people who can't sit still
+- [x] Walking meditation for people who can't sit still
 - [ ] CBT-I explained: what happens in the recommended treatment for insomnia
 - [ ] Chair yoga: a ten-minute sequence for desk days
 - [ ] Loving-kindness meditation: the phrases, and how to use them without forcing it
