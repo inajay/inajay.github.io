@@ -61,8 +61,8 @@ ${body}
 <div class="container">
 <p>${e(site.disclaimer)}</p>
 <div class="footer-inner">
-<span>© ${year} ${e(site.title)}</span>
-<nav class="footer-links" aria-label="Footer">${site.footerLinks.map(l => `<a href="${e(l.href)}">${e(l.label)}</a>`).join('')}</nav>
+<span>© ${year} ${e(site.title)}</span>${site.footerLinks.length ? `
+<nav class="footer-links" aria-label="Footer">${site.footerLinks.map(l => `<a href="${e(l.href)}">${e(l.label)}</a>`).join('')}</nav>` : ''}
 </div>
 </div>
 </footer>

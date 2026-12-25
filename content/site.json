@@ -53,14 +53,5 @@
       "href": "/about/"
     }
   ],
-  "footerLinks": [
-    {
-      "label": "About",
-      "href": "/about/"
-    },
-    {
-      "label": "Blog",
-      "href": "/blog/"
-    }
-  ]
+  "footerLinks": []
 }
