@@ -6,6 +6,7 @@ import path from 'node:path';
 import { markdown, parseFrontMatter } from '../tools/markdown.mjs';
 import { assertSafeOutput, checkLinks, loadContent, validate } from '../tools/build.mjs';
 import { renderSite } from '../tools/render.mjs';
+import { quoteIndex } from '../tools/quote-day.mjs';
 
 const site = {
   title: 'T', tagline: 't', url: 'https://example.test', description: 'd', blogDescription: 'b', disclaimer: 'x', footerText: 'f',
@@ -114,4 +115,34 @@ test('the layout switch appears only on pages that list articles', () => {
   const files = renderSite(loadContent(fixture({ 'posts/live.md': good })));
   const withSwitch = [...files].filter(([, t]) => t.includes('class="view-switch"')).map(([f]) => f).sort();
   assert.deepEqual(withSwitch, ['blog/index.html', 'topics/sleep/index.html']);
+});
+
+test('the quote changes at 4:00 am India time and moves on by one each day', () => {
+  const ist = s => Date.parse(`${s}+05:30`);
+  const at = (s, n = 1000) => quoteIndex(ist(s), n);
+  assert.notEqual(at('2026-12-26T03:59:59.999'), at('2026-12-26T04:00:00'));
+  assert.equal(at('2026-12-26T04:00:00'), at('2026-12-27T03:59:59'));
+  for (const [a, b] of [['2026-12-26', '2026-12-27'], ['2026-12-31', '2027-01-01'], ['2027-02-28', '2027-03-01'], ['2028-02-28', '2028-02-29']]) {
+    assert.equal(at(`${b}T04:00:00`), (at(`${a}T04:00:00`) + 1) % 1000, `${a} to ${b}`);
+  }
+  const seen = new Set(Array.from({ length: 7 }, (_, i) => quoteIndex(ist('2026-12-26T12:00:00') + i * 86400000, 7)));
+  assert.equal(seen.size, 7);
+  assert.equal(at('2026-12-26T12:00:00', 7), quoteIndex(ist('2026-12-26T12:00:00') + 7 * 86400000, 7));
+});
+
+test('quotes appear on the home page only, and are escaped', () => {
+  const quotes = [{ text: 'One </script><b>', author: 'A', work: 'W', url: 'https://a.test' }];
+  const files = renderSite({ ...loadContent(fixture({ 'posts/live.md': good })), quotes });
+  const pages = [...files].filter(([, t]) => t.includes('id="quote-text"')).map(([f]) => f);
+  assert.deepEqual(pages, ['index.html']);
+  assert.match(files.get('index.html'), /One &lt;\/script&gt;&lt;b&gt;/);
+  assert.doesNotMatch(files.get('index.html'), /One <\/script>/);
+});
+
+test('bad quotes are reported', () => {
+  const ok = { text: 'Fine words.', author: 'A', work: 'W', url: 'https://a.test' };
+  const quotes = [ok, { ...ok, text: 'fine, words' }, { ...ok, text: 'x'.repeat(221) }, { text: 'No author', work: 'W', url: 'http://a.test' }];
+  const errors = validate({ site, posts: [], quotes }).join('\n');
+  for (const m of ['quote 2: is already', 'quote 3: must be 220', 'quote 4: missing "author"', 'quote 4: needs an https']) assert.ok(errors.includes(m), m);
+  assert.doesNotMatch(errors, /quote 1:/);
 });

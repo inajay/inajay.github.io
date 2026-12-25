@@ -20,6 +20,7 @@ Other things to ask: "What drafts are waiting?", "Publish the walking meditation
 content/
   site.json          Site name, menu, topics, disclaimer, footer
   ideas.md           Topic list for future articles
+  quotes.json        Daily quotes for the home page (change at 4:00 am India time)
   pages/             home.json (home page text) and about.md
   posts/             Published articles
   drafts/            Unpublished articles and their pictures (git-ignored)

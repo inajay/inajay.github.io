@@ -1,12 +1,13 @@
 // Page templates. renderSite() returns a Map of output path -> file text.
 import { escapeHtml as e, markdown } from './markdown.mjs';
+import { quoteIndex } from './quote-day.mjs';
 
 const plain = md => md.replace(/```[\s\S]*?```/g, ' ').replace(/\]\([^)]*\)/g, ' ').replace(/[#>*|`[\]_-]+/g, ' ');
 export const readingTime = md => Math.max(1, Math.round(plain(md.split(/^## Sources\s*$/m)[0]).split(/\s+/).filter(Boolean).length / 220));
 const longDate = d => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const json = o => JSON.stringify(o).replace(/</g, '\\u003c');
 
-export function renderSite({ site, home, pages, posts }, { preview = false } = {}) {
+export function renderSite({ site, home, pages, posts, quotes = [] }, { preview = false } = {}) {
   const files = new Map();
   // Incomplete drafts still render, so validation can report every problem at once.
   posts = posts.map(p => ({ ...p, title: p.title || p.slug, summary: p.summary || '', date: isNaN(Date.parse(p.date)) ? '1970-01-01' : p.date,
@@ -99,6 +100,20 @@ ${cards ? `<img class="card-art" src="${e(artFor(p))}" alt="" width="1200" heigh
   const listHead = (title, sub, list) => `<header class="page-head container list-head"><div><h1>${e(title)}</h1><p class="lede">${e(sub)}</p></div>${list.length ? `
 <div class="view-switch" role="group" aria-label="Article layout"><button type="button" data-set-view="cards" aria-pressed="true">Cards</button><button type="button" data-set-view="list" aria-pressed="false">List</button></div>` : ''}</header>`;
 
+  // All quotes travel with the home page, and the visitor's browser picks today's. Nothing has to be published daily.
+  const quoteBand = quotes.length ? `
+<section class="quote-band">
+<figure class="container">
+<h2>Today’s quote</h2>
+<blockquote id="quote-text">${e(quotes[0].text)}</blockquote>
+<figcaption id="quote-by">${e(`${quotes[0].author}, ${quotes[0].work}`)}</figcaption>
+</figure>
+<script>(function(){var quotes=${json(quotes.map(q => [q.text, `${q.author}, ${q.work}`]))};
+${quoteIndex}
+function show(){var q=quotes[quoteIndex(Date.now(),quotes.length)];document.getElementById('quote-text').textContent=q[0];document.getElementById('quote-by').textContent=q[1]}
+show();document.addEventListener('visibilitychange',function(){if(!document.hidden)show()})})()</script>
+</section>` : '';
+
   // Home
   files.set('index.html', layout({
     path: '/', description: site.description,
@@ -119,7 +134,7 @@ ${cards ? `<img class="card-art" src="${e(artFor(p))}" alt="" width="1200" heigh
 <button class="icon-btn" id="breath-toggle" type="button">Pause circle</button>
 </div>
 </div>
-</section>
+</section>${quoteBand}
 <section class="section container split">
 <h2>Latest articles</h2>
 <div>${postList(posts.slice(0, 6), 3)}

@@ -51,7 +51,8 @@ export function loadContent(root = ROOT, { drafts = false } = {}) {
   return {
     site: JSON.parse(read(path.join(dir, 'site.json'))),
     home: JSON.parse(read(path.join(dir, 'pages', 'home.json'))),
-    pages, posts
+    pages, posts,
+    quotes: fs.existsSync(path.join(dir, 'quotes.json')) ? JSON.parse(read(path.join(dir, 'quotes.json'))) : []
   };
 }
 
@@ -60,7 +61,7 @@ const UNSAFE_SVG = /<script|<foreignObject|<!ENTITY|@import|\son\w+\s*=|(?:href|
 
 const localToday = () => new Date().toLocaleDateString('en-CA');
 
-export function validate({ site, posts }, today = localToday()) {
+export function validate({ site, posts, quotes = [] }, today = localToday()) {
   const errors = [];
   const topics = new Set(site.topics.map(t => t.slug));
   const seen = new Set();
@@ -87,6 +88,16 @@ export function validate({ site, posts }, today = localToday()) {
     const links = new Set([...(src || '').matchAll(/\]\((https:\/\/[^)\s]+)\)/g)].map(m => m[1]));
     if (links.size < 2) bad('needs a "## Sources" section with at least two https links');
   }
+  const seenQuotes = new Set();
+  quotes.forEach((q, i) => {
+    const bad = msg => errors.push(`content/quotes.json, quote ${i + 1}: ${msg}`);
+    for (const k of ['text', 'author', 'work']) if (!q[k]) bad(`missing "${k}"`);
+    if (!/^https:\/\//.test(q.url || '')) bad('needs an https "url" where the wording was checked');
+    if ((q.text || '').length > 220) bad(`must be 220 characters or fewer (now ${q.text.length})`);
+    const key = (q.text || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+    if (key && seenQuotes.has(key)) bad('is already in the list');
+    seenQuotes.add(key);
+  });
   return errors;
 }
 

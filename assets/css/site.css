@@ -92,6 +92,13 @@ p { margin: 0 0 1.1em; }
   .breath { width: 250px; }
 }
 
+/* Daily quote */
+.quote-band { padding-block: 3.75rem 1.5rem; }
+.quote-band figure { margin-block: 0; text-align: center; }
+.quote-band h2 { font: 600 1rem var(--body); color: var(--clay); margin: 0 0 1rem; }
+.quote-band blockquote { margin: 0 auto; max-width: 46rem; min-height: 2.7em; display: grid; place-content: center; font: 500 clamp(1.4rem, 3.2vw, 1.95rem)/1.4 var(--serif); white-space: pre-line; text-wrap: balance; }
+.quote-band figcaption { margin-top: 1rem; color: var(--muted); }
+
 .split { display: grid; grid-template-columns: 1fr 2.4fr; gap: 1.5rem 3rem; }
 @media (max-width: 800px) { .split { grid-template-columns: 1fr; } }
 
