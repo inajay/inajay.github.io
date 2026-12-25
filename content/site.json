@@ -61,14 +61,6 @@
     {
       "label": "Blog",
       "href": "/blog/"
-    },
-    {
-      "label": "RSS feed",
-      "href": "/feed.xml"
-    },
-    {
-      "label": "GitHub",
-      "href": "https://github.com/inajay/inajay.github.io"
     }
   ]
 }
