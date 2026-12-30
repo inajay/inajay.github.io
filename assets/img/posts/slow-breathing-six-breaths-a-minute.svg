@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" preserveAspectRatio="xMidYMid slice">
+<rect width="1200" height="630" fill="#d3e5e9"/><circle cx="600" cy="300" r="190" fill="#f4e3cd"/>
+<path d="M0 290C70 290 30 390 100 390S130 290 200 290S230 390 300 390S330 290 400 290S430 390 500 390S530 290 600 290S630 390 700 390S730 290 800 290S830 390 900 390S930 290 1000 290S1030 390 1100 390S1130 290 1200 290V630H0Z" fill="#5f97a8"/>
+<circle cx="600" cy="246" r="42" fill="#d9825b"/>
+<path d="M0 455C240 415 440 465 640 448S1010 415 1200 450V630H0Z" fill="#6f9c86"/>
+<path d="M0 520C280 480 520 535 740 510S1060 490 1200 515V630H0Z" fill="#2f6350"/>
+</svg>
