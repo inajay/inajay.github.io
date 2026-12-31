@@ -26,6 +26,11 @@
       "slug": "breathwork",
       "title": "Breathwork",
       "description": "Slow, comfortable breathing you can do anywhere."
+    },
+    {
+      "slug": "literature",
+      "title": "Literature",
+      "description": "Poems and old writings to read slowly and carry into your day."
     }
   ],
   "nav": [
@@ -48,6 +53,10 @@
     {
       "label": "Breathwork",
       "href": "/topics/breathwork/"
+    },
+    {
+      "label": "Literature",
+      "href": "/topics/literature/"
     },
     {
       "label": "About",

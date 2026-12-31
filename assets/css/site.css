@@ -60,7 +60,7 @@ p { margin: 0 0 1.1em; }
 .icon-btn { font: inherit; font-size: .95rem; background: none; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: .4rem .8rem; min-height: 40px; cursor: pointer; }
 .icon-btn:hover { background: var(--surface); }
 .menu-toggle { display: none; margin-left: auto; }
-@media (max-width: 800px) {
+@media (max-width: 940px) {
   .js .menu-toggle { display: block; }
   .js .nav { display: none; }
   .js .nav.open { display: grid; position: absolute; inset: 68px 0 auto; padding: .75rem 1.25rem 1.25rem; background: var(--bg); border-bottom: 1px solid var(--border); }
@@ -151,6 +151,7 @@ p { margin: 0 0 1.1em; }
 .md li { margin-bottom: .5em; }
 .md blockquote { margin: 1.75rem 0; padding: 1.1rem 1.35rem; background: var(--surface); border-radius: var(--radius); }
 .md blockquote > :last-child { margin-bottom: 0; }
+.md blockquote p { white-space: pre-line; }
 .md #sources ~ * { font-size: .95rem; overflow-wrap: anywhere; }
 .md code { background: var(--surface); padding: .1em .35em; border-radius: 4px; }
 .md pre { background: var(--surface); padding: 1rem; border-radius: var(--radius); overflow-x: auto; }
