@@ -5,7 +5,7 @@ The weekly draft takes the first unticked line. Add, remove or reorder freely.
 - [x] Slow breathing: a five-minute practice at six breaths a minute, and what studies show
 - [x] Walking meditation for people who can't sit still
 - [ ] CBT-I explained: what happens in the recommended treatment for insomnia
-- [ ] Chair yoga: a ten-minute sequence for desk days
+- [x] Chair yoga: a ten-minute sequence for desk days
 - [ ] Loving-kindness meditation: the phrases, and how to use them without forcing it
 - [ ] What to do when you wake at 3 am
 - [ ] How to choose a yoga style: hatha, restorative, vinyasa and more
